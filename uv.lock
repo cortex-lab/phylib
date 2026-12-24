@@ -1,5 +1,5 @@
 version = 1
-revision = 5
+revision = 3
 requires-python = ">=3.10"
 resolution-markers = [
     "python_full_version >= '3.14'",
@@ -845,10 +845,12 @@ dev = [
     { name = "pytest" },
     { name = "pytest-cov" },
     { name = "responses" },
-    { name = "spikeinterface" },
+    { name = "spikeinterface", version = "0.105.4", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.14'" },
+    { name = "spikeinterface", version = "0.106.2", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.14'" },
 ]
 spikeinterface = [
-    { name = "spikeinterface" },
+    { name = "spikeinterface", version = "0.105.4", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.14'" },
+    { name = "spikeinterface", version = "0.106.2", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.14'" },
 ]
 
 [package.metadata]
@@ -883,15 +885,37 @@ wheels = [
 name = "probeinterface"
 version = "0.4.2"
 source = { registry = "https://pypi.org/simple" }
+resolution-markers = [
+    "python_full_version >= '3.12' and python_full_version < '3.14'",
+    "python_full_version == '3.11.*'",
+    "python_full_version < '3.11'",
+]
 dependencies = [
-    { name = "numpy", version = "2.2.6", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.11'" },
-    { name = "numpy", version = "2.4.3", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.11'" },
+    { name = "numpy", version = "2.2.6", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.11' or python_full_version >= '3.14'" },
+    { name = "numpy", version = "2.4.3", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.11' and python_full_version < '3.14'" },
     { name = "packaging" },
     { name = "requests" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/ef/d7/e741c6b6b0bedd3f60d8a074b44525e5b0edf81250658b5a8af16c428337/probeinterface-0.4.2.tar.gz", hash = "sha256:d859f2f7298cc255c8a94370d06b1b7f1328f883d37d7032f8b3eb05705a34bc", size = 6756127, upload-time = "2026-10-16T13:05:55.017Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/c8/20/9e076eaad929cf13607c664c3f13feeea06fe586c7732e674d51d30b0311/probeinterface-0.4.2-py3-none-any.whl", hash = "sha256:c194abc44203932063895f8c342650e89fe314ae1eab02123fe965f4cf7f718b", size = 78501, upload-time = "2026-10-16T13:05:53.582Z" },
+]
+
+[[package]]
+name = "probeinterface"
+version = "0.5.0"
+source = { registry = "https://pypi.org/simple" }
+resolution-markers = [
+    "python_full_version >= '3.14'",
+]
+dependencies = [
+    { name = "numpy", version = "2.4.3", source = { registry = "https://pypi.org/simple" } },
+    { name = "packaging" },
+    { name = "requests" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/1b/7f/e76247ce8a52fa503e8f7fdb3c2a9f046aea7e2dc1c5cd7b2b5c0c6e05bb/probeinterface-0.5.0.tar.gz", hash = "sha256:f6dd5fd5ae662aa5180c4039de233b5e3a31a1e6d15c67be994d2625b037b95b", size = 6757931, upload-time = "2026-11-13T10:05:29.322Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/b6/12/36b71ac01069c46e648d6931362f3886ab38ac0d2abc129458b1bb03afd1/probeinterface-0.5.0-py3-none-any.whl", hash = "sha256:476dee27a8bf8e9baccc0f50e9b795d408c980b22e0d08e110351813b5463f4c", size = 79311, upload-time = "2026-11-13T10:05:27.593Z" },
 ]
 
 [[package]]
@@ -1385,25 +1409,50 @@ wheels = [
 name = "spikeinterface"
 version = "0.105.4"
 source = { registry = "https://pypi.org/simple" }
+resolution-markers = [
+    "python_full_version >= '3.12' and python_full_version < '3.14'",
+    "python_full_version == '3.11.*'",
+    "python_full_version < '3.11'",
+]
 dependencies = [
     { name = "neo" },
-    { name = "numcodecs", version = "0.13.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.11'" },
+    { name = "numcodecs", version = "0.13.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.11' or python_full_version >= '3.14'" },
     { name = "numcodecs", version = "0.15.2", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.11' and python_full_version < '3.14'" },
-    { name = "numcodecs", version = "0.17.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.14'" },
-    { name = "numpy", version = "2.2.6", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.11'" },
-    { name = "numpy", version = "2.4.3", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.11'" },
+    { name = "numpy", version = "2.2.6", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.11' or python_full_version >= '3.14'" },
+    { name = "numpy", version = "2.4.3", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.11' and python_full_version < '3.14'" },
     { name = "packaging" },
-    { name = "probeinterface" },
+    { name = "probeinterface", version = "0.4.2", source = { registry = "https://pypi.org/simple" } },
     { name = "pydantic" },
     { name = "threadpoolctl" },
     { name = "tqdm" },
-    { name = "zarr", version = "2.18.3", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.11'" },
+    { name = "zarr", version = "2.18.3", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.11' or python_full_version >= '3.14'" },
     { name = "zarr", version = "2.18.7", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.11' and python_full_version < '3.14'" },
-    { name = "zarr", version = "3.4.2", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.14'" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/70/ae/5e1ba4d0cd471aa90486fa34d53baa6bad38fc0ca6fb65c24d262282ae02/spikeinterface-0.105.4.tar.gz", hash = "sha256:7d6f3778988f2ee1bce43a4427db41d0a6f3b6580fb5c78668f37ebb400e94bd", size = 979504, upload-time = "2026-10-27T14:04:10.47Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/4c/fd/78e289f738c869109f3bc7e081e583fc6487731d2d6d00293922687bf3fc/spikeinterface-0.105.4-py3-none-any.whl", hash = "sha256:96a996105cb9a4e9c9e0a8d20083d1172e03ae439fa952f0b15b9314b94fd3d0", size = 1203870, upload-time = "2026-10-27T14:04:08.663Z" },
+]
+
+[[package]]
+name = "spikeinterface"
+version = "0.106.2"
+source = { registry = "https://pypi.org/simple" }
+resolution-markers = [
+    "python_full_version >= '3.14'",
+]
+dependencies = [
+    { name = "neo" },
+    { name = "numpy", version = "2.4.3", source = { registry = "https://pypi.org/simple" } },
+    { name = "packaging" },
+    { name = "probeinterface", version = "0.5.0", source = { registry = "https://pypi.org/simple" } },
+    { name = "pydantic" },
+    { name = "threadpoolctl" },
+    { name = "tqdm" },
+    { name = "zarr", version = "3.4.2", source = { registry = "https://pypi.org/simple" } },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/81/8e/a7923570ab9442508e5ef482a882bf2ff2d3c7c4e9ec93485bcf8238cc51/spikeinterface-0.106.2.tar.gz", hash = "sha256:69cc65e6e01cf9fcb975b8f3fb17f2f7c911effd3a310a6edc23b2e1920b5fda", size = 1000104, upload-time = "2026-12-21T16:07:40.594Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/6a/91/8b6b05c028069ed1f60cc194e0202147f8fd898654ae1ff7e1718696efe0/spikeinterface-0.106.2-py3-none-any.whl", hash = "sha256:dce3d9f30b57b441b4400da193a273ab2c207ae56dc4fcc7567c29191da30f54", size = 1218785, upload-time = "2026-12-21T16:07:39.003Z" },
 ]
 
 [[package]]
