@@ -7,6 +7,11 @@ Electrophysiological data analysis library used by [phy](https://github.com/kwik
 
 ## Raw data through SpikeInterface
 
+Core phylib supports Python 3.10 and later. The SpikeInterface reader requires
+Python 3.11 or later. On Python 3.10, the development and SpikeInterface extras
+omit the integration dependencies, and opening a SpikeInterface recording
+raises an import error.
+
 With `pip install phylib[spikeinterface]`, `dat_path` in `params.py` can name a
 [SpikeInterface](https://github.com/SpikeInterface/spikeinterface) recording instead of a flat
 binary file: a provenance `.json` (from `recording.dump_to_json()`) or a `.zarr` folder (from

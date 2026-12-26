@@ -7,6 +7,7 @@
 #------------------------------------------------------------------------------
 
 import logging
+import sys
 
 import numpy as np
 from numpy.testing import assert_equal as ae
@@ -506,6 +507,15 @@ def test_waveform_extractor(tempdir, arr, traces, sample_rate, do_export, do_cac
 #------------------------------------------------------------------------------
 # Test SpikeInterface reader
 #------------------------------------------------------------------------------
+
+@mark.skipif(
+    sys.version_info >= (3, 11),
+    reason="Only Python 3.10 lacks SpikeInterface support")
+def test_spikeinterface_reader_requires_py311():
+    from phylib.io.traces import SpikeInterfaceEphysReader
+    with raises(ImportError, match=r"Python >= 3\.11"):
+        SpikeInterfaceEphysReader('missing_recording')
+
 
 @fixture
 def si_recording(tempdir):

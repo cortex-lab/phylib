@@ -602,6 +602,12 @@ class SpikeInterfaceEphysReader(BaseEphysReader):
     def __init__(
             self, recording, block_duration=0.5, cache_size=256 * 1024 ** 2,
             **kwargs):
+        if sys.version_info < (3, 11):
+            raise ImportError(
+                "SpikeInterfaceEphysReader requires Python >= 3.11 and the optional "
+                "SpikeInterface dependencies (pip install 'phylib[spikeinterface]'); "
+                "running Python %d.%d, where SpikeInterface support is unavailable."
+                % sys.version_info[:2])
         super(SpikeInterfaceEphysReader, self).__init__()
         if isinstance(recording, (tuple, list)):
             if len(recording) != 1:
