@@ -17,6 +17,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   and closing a model shuts down its reader without retaining late prefetch results.
 
 ### Changed
+- The optional SpikeInterface reader requires Python 3.11 or later to use
+  patched numcodecs releases. Core phylib still supports Python 3.10.
+  Python 3.14 uses SpikeInterface 0.106.2 or later for Zarr 3 support.
 - Python configuration files (`params.py` and probe `.prb` files) now use a restricted
   expression evaluator by default. Literal assignments, common helpers and comprehensions
   remain supported; imports, function definitions and other unsupported Python raise an
